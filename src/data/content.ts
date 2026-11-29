@@ -407,6 +407,15 @@ export const content: PortfolioContent = {
   ],
   certifications: [
     {
+      id: "cert-14",
+      title: "Certificate of Completion: Claude Code In Action",
+      issuer: "Anthropic",
+      date: "Nov 2026",
+      credentialUrl: "https://verify.skilljar.com/c/id5rn4emyrjv",
+      logo: "/assets/images/anthropic_logo.png",
+      description: []
+    },
+    {
       id: "cert-13",
       title: "Generative AI Foundational Certificate Course",
       issuer: "Udemy",
