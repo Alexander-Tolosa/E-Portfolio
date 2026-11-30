@@ -130,7 +130,7 @@ html.light,
   --accent-purple: #7c3aed;
   --accent-cyan: #0284c7;
   --accent-emerald: #059669;
-  --sidebar-accent: #d97706;
+  --sidebar-accent: #b45309;
 
   --glass-bg: rgba(255, 255, 255, 0.85);
   --glass-border: rgba(0, 0, 0, 0.08);
@@ -376,5 +376,17 @@ body {
 
   50% {
     top: -6px;
+  }
+}
+
+/* Looping animations, smooth scrolling and hover movement off when the visitor asks */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html * {
+    scroll-behavior: auto !important;
+  }
+
+  [class*="animate-"] {
+    animation: none !important;
   }
 }
