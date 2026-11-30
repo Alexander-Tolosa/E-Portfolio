@@ -108,7 +108,7 @@ export default function Home() {
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-              {content.personalInfo.name}
+              {content.personalInfo.fullName}
             </h1>
 
             {/* Verified Blue Badge Icon */}
