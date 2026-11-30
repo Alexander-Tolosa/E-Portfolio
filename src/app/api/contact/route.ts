@@ -7,31 +7,70 @@ import {
   escapeHtml,
   formatManilaTime,
 } from "@/lib/email";
+import { CONTACT_LIMITS } from "@/lib/contact";
+
+// Per-instance limit: it resets on redeploy and isn't shared between server
+// instances. It stops simple floods; use a shared store if abuse continues.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function isRateLimited(key: string) {
+  const now = Date.now();
+  if (hits.size > 1000) hits.clear();
+  const recent = (hits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) return true;
+  hits.set(key, [...recent, now]);
+  return false;
+}
+
+const reject = (message: string, status = 400) =>
+  NextResponse.json({ success: false, message }, { status });
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const name = String(body.name ?? "").trim();
-    const email = String(body.email ?? "").trim();
-    const subject = String(body.subject ?? "").trim() || "New message from your portfolio";
-    const message = String(body.message ?? "").trim();
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object") {
+      return reject("Invalid request.");
+    }
+
+    // Honeypot: people never see this field, so only bots fill it in.
+    if (body.website) {
+      return NextResponse.json({ success: true });
+    }
+
+    const field = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+    const name = field(body.name);
+    const email = field(body.email);
+    const subject = field(body.subject) || "New message from your portfolio";
+    const message = field(body.message);
 
     if (!name || !email || !message) {
-      return NextResponse.json(
-        { success: false, message: "Name, email and message are required." },
-        { status: 400 }
-      );
+      return reject("Name, email and message are required.");
+    }
+    if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
+      return reject("Please enter a valid email address.");
+    }
+    const values = { name, email, subject, message };
+    for (const [key, limit] of Object.entries(CONTACT_LIMITS)) {
+      if (values[key as keyof typeof values].length > limit) {
+        return reject(`The ${key} is too long (${limit} characters at most).`);
+      }
     }
 
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "RESEND_API_KEY is not set in environment variables.",
-        },
-        { status: 500 }
-      );
+      console.error("RESEND_API_KEY is not set in environment variables.");
+      return reject("The contact form is unavailable right now. Please email me directly.", 500);
+    }
+
+    // Vercel sets these headers itself, so visitors can't forge them there.
+    const ip =
+      request.headers.get("x-real-ip") ??
+      request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+      "unknown";
+    if (isRateLimited(ip)) {
+      return reject("Too many messages. Please try again in a few minutes.", 429);
     }
 
     const safeName = escapeHtml(name);
@@ -77,19 +116,12 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("Resend API error:", error);
-      return NextResponse.json(
-        { success: false, message: error.message || "Failed to send email via Resend." },
-        { status: 500 }
-      );
+      return reject("Failed to send your message. Please try again later.", 500);
     }
 
     return NextResponse.json({ success: true, data });
   } catch (err: unknown) {
     console.error("Contact API route error:", err);
-    const message = err instanceof Error ? err.message : "An internal error occurred while processing your request.";
-    return NextResponse.json(
-      { success: false, message },
-      { status: 500 }
-    );
+    return reject("Something went wrong. Please try again later.", 500);
   }
 }

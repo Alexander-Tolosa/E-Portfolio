@@ -268,7 +268,6 @@ export const content: PortfolioContent = {
     {
       id: "pharmatrack",
       title: "PharmaTrack",
-      domain: "pharmatrack.app",
       category: "Attendance Monitoring System",
       shortDescription: "A QR-based attendance tracking and management system for the University of San Agustin College of Pharmacy. Gives facilitators real-time scan metrics.",
       description: "PharmaTrack is a high-performance attendance monitoring and management system designed for the College of Pharmacy. It features QR-based student check-in, automatic presence status derivation based on customizable event time windows, and robust administrative dashboards for facilitators to view and export analytics.",
@@ -284,12 +283,10 @@ export const content: PortfolioContent = {
         "/assets/images/pharmatrack_dashboard.jpg",
         "/assets/images/pharmatrack_landing.png"
       ],
-      githubUrl: "https://github.com/JustineSalinas/pharmatrack",
     },
     {
       id: "silim-cafe",
       title: "Silim Café",
-      domain: "silimcafe.com",
       category: "E-Commerce",
       shortDescription: "A comprehensive digital ecosystem for a specialty coffee shop with interactive signature menu showcase, localized map routing, and delivery integrations.",
       description: "Silim Café is a web application designed as a virtual storefront for a local specialty coffee shop with an interactive signature menu showcase, localized map routing, and authentic customer testimonials. It seamlessly bridges user engagement with utility by offering direct social media integration and a dedicated checkout funnel via its official Foodpanda delivery partnership.",
@@ -306,8 +303,6 @@ export const content: PortfolioContent = {
         "/assets/images/silim_cafe_hero.png",
         "/assets/images/silim_cafe_releases.png"
       ],
-      githubUrl: "https://github.com/Alexander-Tolosa/Silim-Cafe",
-      liveUrl: "#",
     },
   ],
   experiences: [

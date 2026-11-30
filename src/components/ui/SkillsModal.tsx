@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, LayoutGrid } from "lucide-react";
 import { SkillCategory } from "@/data/content";
 import { TechBadge } from "@/components/ui/TechBadge";
+import { useDialog } from "@/hooks/useDialog";
 
 interface SkillsModalProps {
   isOpen: boolean;
@@ -13,6 +14,8 @@ interface SkillsModalProps {
 }
 
 export function SkillsModal({ isOpen, onClose, skillCategories }: SkillsModalProps) {
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose);
+
   if (!isOpen) return null;
 
   return (
@@ -29,11 +32,16 @@ export function SkillsModal({ isOpen, onClose, skillCategories }: SkillsModalPro
 
         {/* Modal Window matching reference image */}
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="skills-dialog-title"
+          tabIndex={-1}
           initial={{ opacity: 0, scale: 0.92, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 15 }}
           transition={{ type: "spring", damping: 25, stiffness: 320 }}
-          className="relative w-full max-w-4xl max-h-[94dvh] rounded-3xl glass border border-brand-border shadow-2xl z-10 flex flex-col p-5 sm:p-6 overflow-hidden select-text"
+          className="relative w-full max-w-4xl max-h-[94dvh] rounded-3xl glass border border-brand-border shadow-2xl z-10 flex flex-col p-5 sm:p-6 overflow-hidden outline-none select-text"
         >
           {/* Close Button */}
           <button
@@ -48,7 +56,7 @@ export function SkillsModal({ isOpen, onClose, skillCategories }: SkillsModalPro
           <div className="mb-4 pr-8 select-text">
             <div className="flex items-center gap-2 mb-1.5">
               <LayoutGrid size={20} className="text-foreground/80 shrink-0" />
-              <h3 className="text-2xl font-bold tracking-tight text-foreground font-mono select-text cursor-text">
+              <h3 id="skills-dialog-title" className="text-2xl font-bold tracking-tight text-foreground font-mono select-text cursor-text">
                 Skillset and Tools
               </h3>
             </div>

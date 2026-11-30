@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, Calendar, CheckCircle, ExternalLink, X, Search } from "lucide-react";
 import { Certification } from "@/data/content";
+import { useDialog } from "@/hooks/useDialog";
 
 interface CertificatesModalProps {
   isOpen: boolean;
@@ -14,28 +15,7 @@ interface CertificatesModalProps {
 export function CertificatesModal({ isOpen, onClose, certifications }: CertificatesModalProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
-
-  // Handle ESC key press
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose);
 
   const filteredCerts = certifications.filter(
     (cert) =>
@@ -58,11 +38,16 @@ export function CertificatesModal({ isOpen, onClose, certifications }: Certifica
 
           {/* Modal Card */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificates-dialog-title"
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-4xl max-h-[85vh] bg-brand-card/95 border border-brand-border rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 glass"
+            className="relative w-full max-w-4xl max-h-[85vh] bg-brand-card/95 border border-brand-border rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 outline-none glass"
           >
             {/* Modal Header */}
             <div className="p-6 md:p-8 border-b border-brand-border flex flex-col md:flex-row md:items-center justify-between gap-4 bg-brand-border/10">
@@ -71,7 +56,7 @@ export function CertificatesModal({ isOpen, onClose, certifications }: Certifica
                   <Award size={26} />
                 </div>
                 <div>
-                  <h3 className="text-xl md:text-2xl font-bold text-foreground flex items-center gap-2">
+                  <h3 id="certificates-dialog-title" className="text-xl md:text-2xl font-bold text-foreground flex items-center gap-2">
                     Certifications & Achievements
                     <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-brand-border/20 text-foreground border border-brand-border">
                       {certifications.length} Total
@@ -90,6 +75,7 @@ export function CertificatesModal({ isOpen, onClose, certifications }: Certifica
                   <input
                     type="text"
                     placeholder="Search certificates..."
+                    aria-label="Search certificates"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-brand-border/10 border border-brand-border text-foreground placeholder-brand-text-muted focus:outline-none focus:border-foreground/40 transition-colors"
