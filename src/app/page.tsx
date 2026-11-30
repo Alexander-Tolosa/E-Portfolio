@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { content } from "@/data/content";
 import { TechBadge } from "@/components/ui/TechBadge";
+import { ViewAll } from "@/components/ui/ViewAll";
 import { ProfilePhoto } from "@/components/ui/ProfilePhoto";
 import { SkillsModal } from "@/components/ui/SkillsModal";
 import { CertificatesModal } from "@/components/ui/CertificatesModal";
@@ -404,12 +405,7 @@ export default function Home() {
         </div>
 
         <div className="mt-6">
-          <Link
-            href="/experience"
-            className="text-[14px] font-medium text-brand-text-muted hover:text-foreground transition-colors"
-          >
-            View all →
-          </Link>
+          <ViewAll href="/experience">View all experience</ViewAll>
         </div>
       </section>
 
@@ -448,15 +444,9 @@ export default function Home() {
 
       {/* 9. STACK */}
       <section id="stack" className="pt-12">
-        <div className="mb-5 flex items-baseline justify-between gap-4">
+        <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="text-[14px] font-medium text-brand-text-muted">Stack</h2>
-          <button
-            type="button"
-            onClick={() => setIsSkillsModalOpen(true)}
-            className="text-[14px] font-medium text-brand-text-muted hover:text-foreground cursor-pointer transition-colors"
-          >
-            View all
-          </button>
+          <ViewAll onClick={() => setIsSkillsModalOpen(true)}>View all</ViewAll>
         </div>
 
         <div className="divide-y divide-brand-border">
@@ -507,17 +497,13 @@ export default function Home() {
 
       {/* 10. CERTIFICATIONS */}
       <section id="certifications" className="pt-12">
-        <div className="mb-5 flex items-baseline justify-between gap-4">
+        <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="text-[14px] font-medium text-brand-text-muted">
             Certifications
           </h2>
-          <button
-            type="button"
-            onClick={() => setIsCertsModalOpen(true)}
-            className="text-[14px] font-medium text-brand-text-muted hover:text-foreground cursor-pointer transition-colors"
-          >
-            View all (14)
-          </button>
+          <ViewAll onClick={() => setIsCertsModalOpen(true)}>
+            View all ({content.certifications.length})
+          </ViewAll>
         </div>
 
         <div className="divide-y divide-brand-border">
