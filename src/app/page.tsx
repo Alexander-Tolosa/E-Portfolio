@@ -53,6 +53,40 @@ const LinkedinIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
+const FacebookIcon = ({ size = 18 }: { size?: number }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+
+const InstagramIcon = ({ size = 18 }: { size?: number }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <path d="M17.5 6.5h.01" />
+  </svg>
+);
+
 export default function Home() {
   const [isSkillsModalOpen, setIsSkillsModalOpen] = useState(false);
   const [isCertsModalOpen, setIsCertsModalOpen] = useState(false);
@@ -70,7 +104,7 @@ export default function Home() {
           />
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
               {content.personalInfo.name}
@@ -85,8 +119,8 @@ export default function Home() {
             </span>
           </div>
 
-          {/* Social Icons (GitHub, LinkedIn, Email) */}
-          <div className="flex items-center gap-2.5 text-brand-text-muted">
+          {/* Social Icons (GitHub, LinkedIn, Email, Facebook, Instagram) */}
+          <div className="flex flex-wrap items-center gap-0.5 sm:gap-2.5 text-brand-text-muted">
             <a
               href={content.personalInfo.socials.github}
               target="_blank"
@@ -111,6 +145,24 @@ export default function Home() {
               aria-label="Send Email"
             >
               <Mail size={17} />
+            </a>
+            <a
+              href={content.personalInfo.socials.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors p-1 rounded-md hover:bg-white/[0.04]"
+              aria-label="Facebook Profile"
+            >
+              <FacebookIcon size={17} />
+            </a>
+            <a
+              href={content.personalInfo.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors p-1 rounded-md hover:bg-white/[0.04]"
+              aria-label="Instagram Profile"
+            >
+              <InstagramIcon size={17} />
             </a>
           </div>
         </div>
@@ -154,7 +206,7 @@ export default function Home() {
         <span className="text-[14px] text-brand-text-muted">Current focus</span>
         <span className="flex h-8 items-center gap-2 rounded-full border border-brand-border bg-brand-card px-3.5 text-[14px] font-medium text-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Full-Stack Engineering
+          Software Engineer
         </span>
         <span className="flex h-8 items-center gap-2 rounded-full border border-brand-border bg-brand-card px-3.5 text-[14px] font-medium text-foreground">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
