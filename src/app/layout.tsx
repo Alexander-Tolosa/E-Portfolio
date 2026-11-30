@@ -6,6 +6,8 @@ import { MobileHeader } from "@/components/layout/MobileHeader";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { SoundProvider } from "@/context/SoundContext";
 import { HoverSoundProvider } from "@/components/providers/HoverSoundProvider";
+import { MotionProvider } from "@/components/providers/MotionProvider";
+import { SITE_URL } from "@/lib/site";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -13,6 +15,10 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "Alexander Tolosa", url: "./" },
+  twitter: { card: "summary_large_image" },
   title: "Alexander Tolosa | Front-End Developer",
   description:
     "Explore Alexander Tolosa's developer portfolio showcasing premium full-stack web applications, robust backends, and responsive user experiences.",
@@ -71,9 +77,11 @@ export default function RootLayout({
         <ThemeProvider>
           <SoundProvider>
             <HoverSoundProvider>
-              <Sidebar />
-              <MobileHeader />
-              <main className="relative min-h-screen lg:pl-[260px]">{children}</main>
+              <MotionProvider>
+                <Sidebar />
+                <MobileHeader />
+                <main className="relative min-h-screen lg:pl-[260px]">{children}</main>
+              </MotionProvider>
             </HoverSoundProvider>
           </SoundProvider>
         </ThemeProvider>

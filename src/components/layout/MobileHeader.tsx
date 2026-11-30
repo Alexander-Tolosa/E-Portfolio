@@ -106,7 +106,7 @@ export function MobileHeader() {
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--sidebar-accent)]" />
                     </span>
                     Available
-                    {time && <span className="opacity-70">· {time} PHT</span>}
+                    {time && <span>· {time} PHT</span>}
                   </p>
                 </div>
                 <button
@@ -155,7 +155,7 @@ export function MobileHeader() {
               >
                 {groups.map((group) => (
                   <div key={group.title}>
-                    <p className="px-3 pb-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-text-muted/70">
+                    <p className="px-3 pb-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-text-muted">
                       <span className="text-[var(--sidebar-accent)]">§</span> {group.title}
                     </p>
                     <ul className="ml-[17px]">
@@ -179,7 +179,7 @@ export function MobileHeader() {
                         return (
                           <li key={item.label}>
                             {item.locked ? (
-                              <div className={`${row} text-foreground/35`}>
+                              <div aria-disabled="true" className={`${row} text-foreground/35`}>
                                 {node}
                                 <span className="flex-1">{item.label}</span>
                                 <Lock size={13} strokeWidth={2} className="text-brand-text-muted/50" />
@@ -204,7 +204,7 @@ export function MobileHeader() {
                                 />
                                 <span
                                   className={`font-mono text-[12px] tabular-nums ${
-                                    active ? "text-[var(--sidebar-accent)]" : "text-brand-text-muted/70"
+                                    active ? "text-[var(--sidebar-accent)]" : "text-brand-text-muted"
                                   }`}
                                 >
                                   {item.count}

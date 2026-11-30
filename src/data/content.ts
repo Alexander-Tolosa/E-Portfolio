@@ -223,8 +223,8 @@ export const content: PortfolioContent = {
       solutions: "Where the two readings disagree, a person looks at the original handwriting beside both readings and confirms the value. Nothing is preselected for a flagged field. It also works offline, since photos save on the device and sync later.",
       solutionsHeading: "What We Built",
       results: "Two independent readers check every region of a chart, a person settles each disagreement, and every value traces back to its source region. The app produces a cited summary and a printed patient copy, and keeps working without a connection.",
-      image: "/assets/hackathons/basa-app.png",
-      images: ["/assets/hackathons/basa-app.png"],
+      image: "/assets/hackathons/basa-app.webp",
+      images: ["/assets/hackathons/basa-app.webp"],
       githubUrl: "https://github.com/Tways-study/Basa",
     },
     {
@@ -242,8 +242,8 @@ export const content: PortfolioContent = {
       solutions: "One visit connects the receptionist, nurse and doctor. Notes, prescriptions and scans save locally before syncing to the clinic server, local AI digitizes old paper folders offline, and wrong entries are corrected or voided, never deleted.",
       solutionsHeading: "What We Built",
       results: "Top 8 Finalist at HackIloilo 2026, my first hackathon.",
-      image: "/assets/images/gilayon_screen.png",
-      images: ["/assets/images/gilayon_screen.png"],
+      image: "/assets/images/gilayon_screen.webp",
+      images: ["/assets/images/gilayon_screen.webp"],
       githubUrl: "https://github.com/Alexander-Tolosa/Gilayon",
     },
     {
@@ -261,8 +261,8 @@ export const content: PortfolioContent = {
       solutions: "The site has a home page with the association's mission, partners and a Project of the Month link, plus pages for news, events, officers, projects and a community FAQ with a call to join.",
       solutionsHeading: "What the Site Covers",
       results: "The site is live and gives ITSA a public home for its news, events, officers and community questions.",
-      image: "/assets/images/itsa_website.png",
-      images: ["/assets/images/itsa_website.png"],
+      image: "/assets/images/itsa_website.webp",
+      images: ["/assets/images/itsa_website.webp"],
       liveUrl: "https://itsa-website-psi.vercel.app",
     },
     {
@@ -281,7 +281,7 @@ export const content: PortfolioContent = {
       image: "/assets/images/pharmatrack_dashboard.jpg",
       images: [
         "/assets/images/pharmatrack_dashboard.jpg",
-        "/assets/images/pharmatrack_landing.png"
+        "/assets/images/pharmatrack_landing.webp"
       ],
     },
     {
@@ -297,11 +297,11 @@ export const content: PortfolioContent = {
       challenges: "Integrating a conversational chatbot helper that updates users dynamically on open and close hours, store location, menu items and third party app.",
       solutions: "I Created this app to ensure the customers able to find out their business and a API connected to enable third party app directly into a foodapp delivery.",
       results: "Because the café is located at the end of a quiet street away from high foot traffic, the website acts as its digital storefront.",
-      image: "/assets/images/silim_cafe_menu.png",
+      image: "/assets/images/silim_cafe_menu.webp",
       images: [
-        "/assets/images/silim_cafe_menu.png",
-        "/assets/images/silim_cafe_hero.png",
-        "/assets/images/silim_cafe_releases.png"
+        "/assets/images/silim_cafe_menu.webp",
+        "/assets/images/silim_cafe_hero.webp",
+        "/assets/images/silim_cafe_releases.webp"
       ],
     },
   ],
@@ -595,7 +595,7 @@ export const content: PortfolioContent = {
       },
       photos: [
         {
-          src: "/assets/hackathons/basa-app.png",
+          src: "/assets/hackathons/basa-app.webp",
           alt: "Basa's photograph-a-chart screen beside a sample chart with numbered regions the two readers checked",
           caption: "Basa: photograph a chart, then confirm every flagged value",
           width: 1901,
@@ -638,14 +638,14 @@ export const content: PortfolioContent = {
       },
       photos: [
         {
-          src: "/assets/hackathons/hackiloilo-2026-team.png",
+          src: "/assets/hackathons/hackiloilo-2026-team.webp",
           alt: "Team KasCoders holding their finalist certificate with organizers at HackIloilo 2026",
           caption: "Team KasCoders with the finalist certificate",
           width: 2048,
           height: 1540,
         },
         {
-          src: "/assets/hackathons/gilayon-pitch.png",
+          src: "/assets/hackathons/gilayon-pitch.webp",
           alt: "The Gilayon pitch deck open on a laptop in the hackathon venue at night",
           caption: "Final pitch deck, 4:58 AM",
           width: 1152,

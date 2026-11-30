@@ -191,7 +191,7 @@ export default function Home() {
             />
             {/* Hover Tooltip */}
             <div
-              className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 transition-all duration-200 ease-out ${
+              className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 max-sm:hidden transition-all duration-200 ease-out ${
                 hoveredPartner === "cdg"
                   ? "opacity-100 translate-y-0 scale-100"
                   : "opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100"
@@ -218,14 +218,14 @@ export default function Home() {
             <Image
               src="/assets/images/itsa_emblem.png"
               alt="Information Technology Student Association"
-              width={362}
-              height={595}
+              width={146}
+              height={240}
               unoptimized
               className="h-9 sm:h-10 w-auto object-contain opacity-85 transition-all duration-200 group-hover:opacity-100 group-hover:scale-105"
             />
             {/* Hover Tooltip */}
             <div
-              className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 transition-all duration-200 ease-out ${
+              className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 max-sm:hidden transition-all duration-200 ease-out ${
                 hoveredPartner === "itsa"
                   ? "opacity-100 translate-y-0 scale-100"
                   : "opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100"
@@ -257,7 +257,7 @@ export default function Home() {
             />
             {/* Hover Tooltip */}
             <div
-              className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 transition-all duration-200 ease-out ${
+              className={`pointer-events-none absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 max-sm:hidden transition-all duration-200 ease-out ${
                 hoveredPartner === "ads"
                   ? "opacity-100 translate-y-0 scale-100"
                   : "opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:scale-100"

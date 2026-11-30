@@ -20,13 +20,12 @@ function subscribeSound(callback: () => void) {
 }
 
 function getSoundSnapshot(): boolean {
-  if (typeof window === "undefined") return true;
-  const stored = localStorage.getItem("soundEnabled");
-  return stored !== null ? stored === "true" : true;
+  if (typeof window === "undefined") return false;
+  return localStorage.getItem("soundEnabled") === "true";
 }
 
 function getServerSoundSnapshot(): boolean {
-  return true;
+  return false;
 }
 
 export function SoundProvider({ children }: { children: React.ReactNode }) {
