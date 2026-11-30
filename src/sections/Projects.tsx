@@ -14,8 +14,9 @@ export function Projects() {
   return (
     <section id="projects" className="pt-12 scroll-mt-12 select-text">
       {/* Section Header */}
-      <div className="mb-6 flex items-baseline justify-between gap-4">
+      <div className="mb-5 flex items-center justify-between gap-4">
         <h2 className="text-[14px] font-medium text-brand-text-muted">Projects</h2>
+        <ViewAll href="/projects">View all projects ({content.projects.length})</ViewAll>
       </div>
 
       {/* macOS Browser Project Cards Grid */}
@@ -23,11 +24,6 @@ export function Projects() {
         {projects.map((project, idx) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}
-      </div>
-
-      {/* View all button below */}
-      <div className="mt-6">
-        <ViewAll href="/projects">View all projects ({content.projects.length})</ViewAll>
       </div>
     </section>
   );
