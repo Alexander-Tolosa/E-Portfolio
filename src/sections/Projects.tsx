@@ -1,12 +1,15 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { content } from "@/data/content";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { ViewAll } from "@/components/ui/ViewAll";
+
+// The home page shows the first four in content.projects; /projects lists them all.
+const FEATURED_COUNT = 4;
 
 export function Projects() {
-  const projects = content.projects;
+  const projects = content.projects.slice(0, FEATURED_COUNT);
 
   return (
     <section id="projects" className="pt-12 scroll-mt-12 select-text">
@@ -24,12 +27,7 @@ export function Projects() {
 
       {/* View all button below */}
       <div className="mt-6">
-        <Link
-          href="/projects"
-          className="text-[14px] font-medium text-brand-text-muted hover:text-foreground transition-colors"
-        >
-          View all →
-        </Link>
+        <ViewAll href="/projects">View all projects ({content.projects.length})</ViewAll>
       </div>
     </section>
   );
