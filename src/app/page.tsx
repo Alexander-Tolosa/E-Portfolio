@@ -328,8 +328,9 @@ export default function Home() {
 
       {/* 5. EXPERIENCE SECTION */}
       <section id="experience" className="pt-12">
-        <div className="mb-5 flex items-baseline justify-between gap-4">
+        <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="text-[14px] font-medium text-brand-text-muted">Experience</h2>
+          <ViewAll href="/experience">View all experience</ViewAll>
         </div>
 
         <div className="flex flex-col gap-10">
@@ -402,10 +403,6 @@ export default function Home() {
           </div>
 
 
-        </div>
-
-        <div className="mt-6">
-          <ViewAll href="/experience">View all experience</ViewAll>
         </div>
       </section>
 
