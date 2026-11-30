@@ -25,8 +25,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
-  const domainName = project.domain || `${project.id}.com`;
-
   // Autoplay slideshow: switches image every 4 seconds, pauses on hover
   useEffect(() => {
     if (images.length <= 1 || isHovered) return;
@@ -69,16 +67,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] inline-block shadow-xs" />
           </div>
 
-          {/* Centered Pill Address Bar */}
-          <div
+          {/* Centered Pill Address Bar (only for real addresses) */}
+          {project.domain && <div
             className={`border rounded-md px-3.5 py-0.5 text-[11.5px] font-mono tracking-tight flex items-center justify-center max-w-[210px] truncate ${
               isDark
                 ? "bg-[#1d1e24] border-white/5 text-neutral-400"
                 : "bg-white border-neutral-200/80 text-neutral-500 shadow-2xs"
             }`}
           >
-            <span className="truncate">{domainName}</span>
-          </div>
+            <span className="truncate">{project.domain}</span>
+          </div>}
 
           {/* Spacer to keep Address Bar Centered */}
           <div className="w-14" />

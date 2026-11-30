@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { X, Mail, Send, Check, Copy } from "lucide-react";
+import { useDialog } from "@/hooks/useDialog";
+import { CONTACT_LIMITS } from "@/lib/contact";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -15,6 +17,9 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const [website, setWebsite] = useState("");
+  const id = useId();
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -35,7 +40,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, website }),
       });
 
       const data = await res.json();
@@ -63,7 +68,10 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-lg rounded-2xl border border-brand-border bg-brand-card p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200"
+        ref={dialogRef}
+        tabIndex={-1}
+        aria-labelledby={`${id}-title`}
+        className="relative max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain outline-none w-full max-w-lg rounded-2xl border border-brand-border bg-brand-card p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
@@ -80,7 +88,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
           <div className="w-9 h-9 rounded-xl bg-foreground/10 border border-brand-border flex items-center justify-center text-foreground">
             <Mail size={18} />
           </div>
-          <h2 className="text-xl font-medium text-foreground">Get in touch</h2>
+          <h2 id={`${id}-title`} className="text-xl font-medium text-foreground">Get in touch</h2>
         </div>
         <p className="text-sm text-brand-text-muted mb-6">
           Have an opportunity, project collaboration, or just want to connect? Send a note directly.
@@ -112,13 +120,27 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
         {/* Message Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Honeypot for bots; hidden from people and assistive tech */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className="hidden"
+          />
+
           <div>
-            <label className="block text-xs font-medium text-brand-text-muted mb-1.5">
+            <label htmlFor={`${id}-name`} className="block text-xs font-medium text-brand-text-muted mb-1.5">
               Your Name
             </label>
             <input
               type="text"
               required
+              id={`${id}-name`}
+              maxLength={CONTACT_LIMITS.name}
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Alex"
@@ -127,12 +149,14 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-brand-text-muted mb-1.5">
+            <label htmlFor={`${id}-email`} className="block text-xs font-medium text-brand-text-muted mb-1.5">
               Email Address
             </label>
             <input
               type="email"
               required
+              id={`${id}-email`}
+              maxLength={CONTACT_LIMITS.email}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
@@ -141,12 +165,14 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-brand-text-muted mb-1.5">
+            <label htmlFor={`${id}-message`} className="block text-xs font-medium text-brand-text-muted mb-1.5">
               Message
             </label>
             <textarea
               required
               rows={4}
+              id={`${id}-message`}
+              maxLength={CONTACT_LIMITS.message}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell me about your project, idea, or role..."
@@ -156,6 +182,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
           {statusMessage && (
             <p
+              role="status"
               className={`text-xs ${
                 status === "success" ? "text-emerald-400" : "text-rose-400"
               }`}
