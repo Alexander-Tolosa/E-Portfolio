@@ -70,7 +70,8 @@ export function goToSection(
   const el = document.getElementById(id);
   if (!el) return false;
   e.preventDefault();
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   window.history.replaceState(null, "", `/#${id}`);
   return true;
 }
@@ -156,7 +157,7 @@ export function Sidebar() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--sidebar-accent)]" />
             </span>
             Available
-            {time && <span className="opacity-70">· {time} PHT</span>}
+            {time && <span>· {time} PHT</span>}
           </p>
         </div>
 
@@ -194,7 +195,7 @@ export function Sidebar() {
         >
           {groups.map((group) => (
             <div key={group.title}>
-              <p className="px-3 pb-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-text-muted/70">
+              <p className="px-3 pb-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-text-muted">
                 <span className="text-[var(--sidebar-accent)]">§</span> {group.title}
               </p>
               <ul className="relative ml-[17px]">
@@ -231,7 +232,7 @@ export function Sidebar() {
                           />
                           <span
                             className={`font-mono text-[11.5px] tabular-nums transition-colors ${
-                              active ? "text-[var(--sidebar-accent)]" : "text-brand-text-muted/70"
+                              active ? "text-[var(--sidebar-accent)]" : "text-brand-text-muted"
                             }`}
                           >
                             {item.count}
@@ -245,6 +246,7 @@ export function Sidebar() {
                     <li key={item.label} onMouseMove={handleSpotlight}>
                       {item.locked ? (
                         <div
+                          aria-disabled="true"
                           className={`${rowBase} cursor-not-allowed text-foreground/35`}
                           title="Coming soon"
                         >

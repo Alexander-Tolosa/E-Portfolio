@@ -28,6 +28,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   // Autoplay slideshow: switches image every 4 seconds, pauses on hover
   useEffect(() => {
     if (images.length <= 1 || isHovered) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);

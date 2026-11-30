@@ -1,7 +1,10 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, ShieldCheck, Cpu, Code2, Milestone } from "lucide-react";
 import { content } from "@/data/content";
+import { MinimalFooter } from "@/components/layout/MinimalFooter";
 
 const GithubIcon = ({ size = 20 }: { size?: number }) => (
   <svg
@@ -24,35 +27,42 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+export function generateStaticParams() {
+  return content.projects.map((project) => ({ id: project.id }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = content.projects.find((p) => p.id === id);
+  if (!project) return { title: "Project Not Found | Alexander Tolosa" };
+  return {
+    title: `${project.title} | Alexander Tolosa`,
+    description: project.shortDescription,
+  };
+}
+
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const { id } = await params;
   const project = content.projects.find((p) => p.id === id);
 
-  if (!project) {
-    return (
-      <div className="min-h-screen bg-brand-dark flex flex-col items-center justify-center p-6 text-center">
-        <h1 className="text-3xl font-extrabold text-foreground mb-4">Project Not Found</h1>
-        <p className="text-brand-text-muted mb-8 max-w-sm">
-          The case study you are looking for does not exist or has been relocated.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-foreground text-background font-bold shadow-md hover:opacity-90"
-        >
-          <ArrowLeft size={16} />
-          Back to Home
-        </Link>
-      </div>
-    );
-  }
+  if (!project) notFound();
 
   return (
-    <div className="min-h-screen bg-brand-dark pt-32 pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-brand-dark pt-[84px] pb-10 lg:pt-10 relative overflow-hidden">
       {/* Dynamic Background Glows */}
       <div className="absolute top-0 right-1/4 w-[35rem] h-[35rem] bg-[var(--orb-bg-secondary)] rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[35rem] h-[35rem] bg-[var(--orb-bg-secondary)] rounded-full blur-[120px] pointer-events-none" />
       
       <div className="max-w-5xl mx-auto px-6 relative z-10">
+        {/* Back Link */}
+        <Link
+          href="/projects"
+          className="group mb-6 inline-flex min-h-8 items-center gap-1.5 text-[14px] font-medium text-brand-text-muted hover:text-foreground transition-colors"
+        >
+          <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
+          All projects
+        </Link>
+
         {/* Header Information */}
         <div className="mb-12">
           <span className="text-xs font-semibold uppercase tracking-wider text-foreground px-3 py-1 rounded-full bg-brand-border/20 border border-brand-border">
@@ -76,7 +86,6 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
               alt={project.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-transparent to-transparent pointer-events-none" />
           </div>
         )}
 
@@ -196,6 +205,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </div>
           </div>
         </div>
+
+        <MinimalFooter />
       </div>
     </div>
   );

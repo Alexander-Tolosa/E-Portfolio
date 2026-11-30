@@ -24,7 +24,7 @@ export function ProfilePhoto({
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
       onClick={() => setActive((v) => !v)}
-      className={`no-sound group relative shrink-0 cursor-pointer select-none overflow-hidden rounded-xl border border-brand-border/80 bg-white shadow-lg transition-all duration-500 ease-out hover:-translate-y-0.5 hover:rotate-[-2deg] hover:border-foreground/70 hover:shadow-[0_10px_28px_rgba(0,0,0,0.35)] ${className}`}
+      className={`no-sound group relative shrink-0 cursor-pointer select-none overflow-hidden rounded-xl border border-brand-border/80 bg-white shadow-lg transition-all duration-500 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:rotate-[-2deg] hover:border-foreground/70 hover:shadow-[0_10px_28px_rgba(0,0,0,0.35)] ${className}`}
     >
       <Image
         src={src}

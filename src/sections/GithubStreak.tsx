@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef, useMemo } from "react";
-import { ExternalLink, Flame, Award } from "lucide-react";
+import { ExternalLink, Flame, Award, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -143,6 +143,16 @@ export function GithubStreak() {
     });
     return { mobileWeeks: slice, mobileMonths: months };
   }, [weeks]);
+
+  // Mobile: step through days with full-size buttons (the squares are small targets)
+  const mobileDays = mobileWeeks.flat().filter((d): d is GithubDay => d !== null);
+  const stepDay = (dir: 1 | -1) => {
+    const current = selected
+      ? mobileDays.findIndex((d) => d.date === selected.date)
+      : mobileDays.length;
+    const next = Math.min(Math.max(current + dir, 0), mobileDays.length - 1);
+    setSelected(mobileDays[next] ?? null);
+  };
 
   // Tile styles (Square shape with subtle rounded corners & glowing green intensity)
   const getSquareStyles = (level: number) => {
@@ -315,27 +325,49 @@ export function GithubStreak() {
             </div>
 
             {/* Tap readout (replaces hover tooltip) */}
-            <div
-              aria-live="polite"
-              className={`mt-3 min-h-[2.25rem] rounded-lg border px-3 py-2 text-xs ${
-                isLight ? "border-slate-200 text-slate-700" : "border-[#30363d] text-[#c9d1d9]"
-              }`}
-            >
-              {selected ? (
-                <>
-                  <span className="font-bold text-[#39d353]">{selected.count}</span>{" "}
-                  {selected.count === 1 ? "contribution" : "contributions"} on{" "}
-                  {new Date(selected.date + "T00:00:00").toLocaleDateString(undefined, {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </>
-              ) : (
-                <span className={isLight ? "text-slate-500" : "text-[#8b949e]"}>
-                  Tap a day to see its activity
-                </span>
-              )}
+            <div className="mt-3 flex items-stretch gap-2">
+              <button
+                type="button"
+                onClick={() => stepDay(-1)}
+                aria-label="Previous day"
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border touch-manipulation ${
+                  isLight ? "border-slate-200 text-slate-700" : "border-[#30363d] text-[#c9d1d9]"
+                }`}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <div
+                aria-live="polite"
+                className={`flex min-h-11 flex-1 items-center gap-1 rounded-lg border px-3 py-2 text-xs ${
+                  isLight ? "border-slate-200 text-slate-700" : "border-[#30363d] text-[#c9d1d9]"
+                }`}
+              >
+                {selected ? (
+                  <span>
+                    <span className="font-bold text-[#39d353]">{selected.count}</span>{" "}
+                    {selected.count === 1 ? "contribution" : "contributions"} on{" "}
+                    {new Date(selected.date + "T00:00:00").toLocaleDateString(undefined, {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </span>
+                ) : (
+                  <span className={isLight ? "text-slate-500" : "text-[#8b949e]"}>
+                    Tap a day to see its activity
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => stepDay(1)}
+                aria-label="Next day"
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border touch-manipulation ${
+                  isLight ? "border-slate-200 text-slate-700" : "border-[#30363d] text-[#c9d1d9]"
+                }`}
+              >
+                <ChevronRight size={16} />
+              </button>
             </div>
           </div>
 
