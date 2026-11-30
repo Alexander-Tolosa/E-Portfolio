@@ -93,6 +93,7 @@ export interface Hackathon {
 export interface PortfolioContent {
   personalInfo: {
     name: string;
+    fullName: string;
     title: string;
     subTitle: string;
     bio: string;
@@ -120,6 +121,7 @@ export interface PortfolioContent {
 export const content: PortfolioContent = {
   personalInfo: {
     name: "Alexander Tolosa",
+    fullName: "Alexander Michael Tolosa",
     title: "Front-End Developer",
     subTitle: "Crafting Premium Digital Experiences & Robust Backends",
     bio: "A highly dedicated and detail-oriented Software Engineer specializing in building full-stack web applications. I turn complex logic and requirements into clean, elegant, and performant code, with an emphasis on fluid animations and responsive layout design.",
