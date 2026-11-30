@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,6 +10,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { useSound } from "@/context/SoundContext";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { ContactModal } from "./ContactModal";
+import { useDialog } from "@/hooks/useDialog";
 import { groups, goToSection, themeOptions, spyIds, useManilaClock, type NavItem } from "./Sidebar";
 
 export function MobileHeader() {
@@ -25,18 +26,7 @@ export function MobileHeader() {
 
   const close = () => setIsOpen(false);
 
-  // Lock body scroll and close on Escape while open.
-  useEffect(() => {
-    if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [isOpen]);
+  const menuRef = useDialog<HTMLElement>(isOpen, close);
 
   const copyEmail = async () => {
     try {
@@ -93,6 +83,8 @@ export function MobileHeader() {
 
             <motion.aside
               key="panel"
+              ref={menuRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
@@ -100,7 +92,7 @@ export function MobileHeader() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 380, damping: 38 }}
-              className="absolute inset-y-0 right-0 flex w-[min(86vw,340px)] flex-col border-l border-brand-border bg-brand-card select-none"
+              className="absolute inset-y-0 right-0 flex w-[min(86vw,340px)] flex-col border-l border-brand-border bg-brand-card outline-none select-none"
             >
               {/* Header */}
               <div className="flex items-start justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-3">
