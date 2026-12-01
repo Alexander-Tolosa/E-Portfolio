@@ -11,13 +11,14 @@ export interface Project {
   techStack: string[];
   challenges: string;
   solutions: string;
-  solutionsHeading?: string;
   results: string;
   image: string; // URL or placeholder path
   secondaryImage?: string;
   images?: string[];
   liveUrl?: string;
   githubUrl?: string;
+  /** Own side project; listed separately on /projects. */
+  personal?: boolean;
 }
 
 export interface SkillCategory {
@@ -258,8 +259,7 @@ export const content: PortfolioContent = {
       client: "Information Technology Student Association, University of San Agustin",
       techStack: ["Next.js", "Vercel"],
       challenges: "A student organization needs one public place for its news, events, officers and membership questions, so students and partners do not have to piece it together from social media posts.",
-      solutions: "The site has a home page with the association's mission, partners and a Project of the Month link, plus pages for news, events, officers, projects and a community FAQ with a call to join.",
-      solutionsHeading: "What the Site Covers",
+      solutions: "I was a web developer on the ITSA website. I worked on the pages that present the association: the home page with its mission, partners and Project of the Month link, and the news, events, officers, projects and community FAQ pages.",
       results: "The site is live and gives ITSA a public home for its news, events, officers and community questions.",
       image: "/assets/images/itsa_website.webp",
       images: ["/assets/images/itsa_website.webp"],
@@ -286,6 +286,7 @@ export const content: PortfolioContent = {
     },
     {
       id: "silim-cafe",
+      personal: true,
       title: "Silim Café",
       category: "E-Commerce",
       shortDescription: "A comprehensive digital ecosystem for a specialty coffee shop with interactive signature menu showcase, localized map routing, and delivery integrations.",

@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const projects = content.projects || [];
+  const work = projects.filter((p) => !p.personal);
+  const personal = projects.filter((p) => p.personal);
 
   return (
     <div className="mx-auto w-full max-w-[640px] md:max-w-[760px] lg:max-w-[860px] px-6 pb-10 pt-[84px] lg:pl-6 lg:pr-6 lg:pt-10">
@@ -38,10 +40,27 @@ export default function ProjectsPage() {
 
       {/* Projects Grid */}
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((project, idx) => (
+        {work.map((project, idx) => (
           <ProjectCard key={project.id} project={project} index={idx} />
         ))}
       </div>
+
+      {/* Separator, then personal projects */}
+      {personal.length > 0 && (
+        <section aria-labelledby="personal-projects" className="mt-12">
+          <div className="mb-6 flex items-center gap-4">
+            <h2 id="personal-projects" className="text-[14px] font-medium text-brand-text-muted">
+              Personal projects
+            </h2>
+            <span aria-hidden className="h-px flex-1 bg-brand-border" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {personal.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Minimal Footer */}
       <MinimalFooter />
