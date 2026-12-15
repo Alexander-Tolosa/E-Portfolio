@@ -3,31 +3,127 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Trophy, Users, X } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import type { Hackathon } from "@/data/content";
+import { useDialog } from "@/hooks/useDialog";
+import { PhotoCarousel } from "@/components/ui/PhotoCarousel";
 
 type Photo = Hackathon["photos"][number];
-
-const metaLine = (h: Hackathon) =>
-  [`${h.dates}, ${h.year}`, h.organizer, h.team && `Team ${h.team}`, h.format]
-    .filter(Boolean)
-    .join(" · ");
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-text-muted";
 
+/** An entry drawn as an event pass: the event on the stub, what we made below the tear line. */
+function Entry({ hackathon: h, onPhoto }: { hackathon: Hackathon; onPhoto: (index: number) => void }) {
+  const { name, summary, repo, demo, live } = h.project;
+  // Repo paths may wrap after the slash on narrow screens.
+  const [owner, repoName] = repo?.replace("https://github.com/", "").split("/") ?? [];
+  const links = [
+    live && { label: "Live", href: live, text: new URL(live).hostname.replace(".vercel.app", "") },
+    demo && { label: "Demo", href: demo, text: "YouTube" },
+    repo && {
+      label: "Repo",
+      href: repo,
+      text: (
+        <>
+          {owner}/<wbr />
+          {repoName}
+        </>
+      ),
+    },
+  ].filter((link) => !!link);
+  const location = h.location ?? h.format;
+  // "Oct 27 – Nov 5" -> the two ends, stacked on the stub.
+  const [start, end] = h.dates.split(/\s*–\s*/);
+  const month = start.split(" ")[0];
+  const days = [start, end && (end.includes(" ") ? end : `${month} ${end}`)].filter(Boolean);
+  // Half circles cut into the pass edges at the tear line.
+  const notch = "absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border border-foreground/20 bg-brand-dark";
+
+  return (
+    <article
+      id={h.id}
+      className="scroll-mt-24 overflow-hidden rounded-2xl border border-foreground/20 bg-foreground/[0.03]"
+    >
+      <header className="flex items-stretch gap-4 p-5 sm:gap-5 sm:p-6">
+        <p className="flex shrink-0 flex-col justify-center border-r border-foreground/15 pr-4 font-mono leading-tight tabular-nums sm:pr-5">
+          {days.map((day) => (
+            <span key={day} className="whitespace-nowrap text-[0.9375rem] font-semibold text-foreground">
+              {day}
+            </span>
+          ))}
+          <span className="text-[0.75rem] text-brand-text-muted">{h.year}</span>
+        </p>
+        <div className="min-w-0 self-center">
+          <h2 className="text-balance text-[1.25rem] font-semibold leading-snug tracking-[-0.01em] text-foreground">
+            {h.event}
+          </h2>
+          {location && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-[0.84375rem] text-brand-text-muted">
+              <MapPin size={13} aria-hidden className="shrink-0" />
+              {location}
+            </p>
+          )}
+        </div>
+      </header>
+
+      <div aria-hidden className="relative h-5">
+        <span className="absolute inset-x-4 top-1/2 border-t-2 border-dashed border-foreground/20" />
+        <span className={`${notch} -left-[11px]`} />
+        <span className={`${notch} -right-[11px]`} />
+      </div>
+
+      <div className="p-5 pt-4 sm:p-6 sm:pt-4">
+        <h3 className="text-[1.625rem] font-semibold leading-tight tracking-[-0.015em] text-foreground">
+          {name}
+        </h3>
+        {summary && (
+          <p className="mt-2.5 text-pretty text-[0.96875rem] leading-relaxed text-foreground/85">
+            {summary}
+          </p>
+        )}
+        {links.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-lg border border-foreground/25 px-3.5 py-2 font-mono text-[0.8125rem] transition-colors hover:border-foreground hover:bg-foreground hover:text-background ${focusRing}`}
+              >
+                <span className="opacity-60">{link.label}</span>
+                <span className="min-w-0 break-words font-semibold">{link.text}</span>
+                <ArrowUpRight size={14} className="shrink-0" />
+              </a>
+            ))}
+          </div>
+        )}
+
+        {h.photos.length > 0 && <PhotoCarousel photos={h.photos} onOpen={onPhoto} />}
+      </div>
+    </article>
+  );
+}
+
 export function HackathonList({ hackathons }: { hackathons: Hackathon[] }) {
-  const [detail, setDetail] = useState<Hackathon | null>(null);
   const [lightbox, setLightbox] = useState<{ photos: Photo[]; index: number } | null>(null);
+  const isOpen = lightbox !== null;
+  const closing = useRef(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  const detailRef = useRef<HTMLDivElement>(null);
-  const detailCloseRef = useRef<HTMLButtonElement>(null);
-  const lightboxRef = useRef<HTMLDivElement>(null);
-  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
-
-  const lightboxOpen = lightbox !== null;
-  const closeDetail = useCallback(() => setDetail(null), []);
-  const closeLightbox = useCallback(() => setLightbox(null), []);
+  // Opening adds a history entry, so the phone's Back button closes the viewer.
+  const open = (photos: Photo[], index: number) => {
+    closing.current = false;
+    window.history.pushState({ photoViewer: true }, "");
+    setLightbox({ photos, index });
+  };
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    if (window.history.state?.photoViewer) window.history.back();
+    else setLightbox(null);
+  }, []);
   const step = useCallback(
     (dir: 1 | -1) =>
       setLightbox((o) =>
@@ -35,89 +131,62 @@ export function HackathonList({ hackathons }: { hackathons: Hackathon[] }) {
       ),
     []
   );
+  const dialogRef = useDialog<HTMLDivElement>(isOpen, close);
 
-  // Details window: scroll lock, focus in, focus back to the opener on close.
-  const detailOpen = detail !== null;
+  // Arrow keys move between photos; useDialog covers Escape, Tab and focus.
   useEffect(() => {
-    if (!detailOpen) return;
-    const opener = document.activeElement as HTMLElement | null;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    detailCloseRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      opener?.focus();
-    };
-  }, [detailOpen]);
-
-  // Photo viewer: same, and it sits above the details window.
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const opener = document.activeElement as HTMLElement | null;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    lightboxCloseRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prev;
-      opener?.focus();
-    };
-  }, [lightboxOpen]);
-
-  // Keyboard: Esc and Tab trapping go to the topmost window only.
-  useEffect(() => {
-    if (!detailOpen && !lightboxOpen) return;
+    if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      const root = lightboxOpen ? lightboxRef.current : detailRef.current;
-      if (e.key === "Escape") {
-        if (lightboxOpen) closeLightbox();
-        else closeDetail();
-      }
-      if (lightboxOpen && e.key === "ArrowRight") step(1);
-      if (lightboxOpen && e.key === "ArrowLeft") step(-1);
-      if (e.key === "Tab" && root) {
-        const items = root.querySelectorAll<HTMLElement>("button, a[href]");
-        const first = items[0];
-        const last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
     };
+    const onBack = () => setLightbox(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [detailOpen, lightboxOpen, closeDetail, closeLightbox, step]);
+    window.addEventListener("popstate", onBack);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("popstate", onBack);
+    };
+  }, [isOpen, step]);
+
+  const onSwipeEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || !lightbox || lightbox.photos.length < 2) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  };
 
   const activePhoto = lightbox ? lightbox.photos[lightbox.index] : null;
+  const viewerButton =
+    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
   return (
     <>
-      {/* Timeline: one row per hackathon, jumps to its card */}
+      {/* Index: one row per hackathon, jumps to its entry */}
       <ol className="mt-8 divide-y divide-brand-border border-y border-brand-border">
         {hackathons.map((h, i) => (
           <li key={h.id}>
             <a
               href={"#" + h.id}
-              className={`flex w-full cursor-pointer items-start gap-4 rounded-lg py-4 text-left ${focusRing}`}
+              className={`flex w-full cursor-pointer items-start gap-4 rounded-lg py-4 text-left transition-colors hover:bg-foreground/[0.04] ${focusRing}`}
             >
-              <span className="w-6 shrink-0 font-mono text-[13px] tabular-nums text-brand-text-muted">
+              <span className="w-6 shrink-0 font-mono text-[0.8125rem] tabular-nums text-brand-text-muted">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[12.5px] text-brand-text-muted">
+                <span className="block text-[0.78125rem] text-brand-text-muted">
                   {h.dates}, {h.year}
                 </span>
-                <span className="mt-0.5 block text-[16px] font-medium text-foreground">
+                <span className="mt-0.5 block text-[1rem] font-medium text-foreground">
                   {h.project.name}
                 </span>
-                <span className="block text-[14px] text-brand-text-muted">{h.event}</span>
+                <span className="block text-[0.875rem] text-brand-text-muted">{h.event}</span>
               </span>
               {(h.result || h.format) && (
                 <span
-                  className={`mt-0.5 inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[12.5px] font-medium ${
+                  className={`mt-0.5 inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[0.78125rem] font-medium ${
                     h.result
                       ? "border-[var(--sidebar-accent)]/40 bg-[var(--sidebar-accent)]/10 text-foreground"
                       : "border-brand-border text-brand-text-muted"
@@ -131,259 +200,46 @@ export function HackathonList({ hackathons }: { hackathons: Hackathon[] }) {
         ))}
       </ol>
 
-      {/* One short card per hackathon */}
-      <div className="mt-8 space-y-6">
-        {hackathons.map((h) => {
-          const cover = h.photos[0];
-          const summary = h.project.summary ?? h.project.problem;
-          return (
-            <article
-              key={h.id}
-              id={h.id}
-              className="scroll-mt-24 rounded-2xl border border-foreground/20 bg-foreground/[0.03] p-5 sm:p-6"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <h2 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">
-                    {h.project.name}
-                  </h2>
-                  <p className="mt-1 text-[15px] text-brand-text-muted">{h.event}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setDetail(h)}
-                  aria-label={`View full details of ${h.project.name}`}
-                  title="View details"
-                  className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-foreground/20 text-foreground transition-colors hover:bg-foreground/[0.08] ${focusRing}`}
-                >
-                  <ArrowUpRight size={18} />
-                </button>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-[13.5px]">
-                <span className="rounded-full border border-brand-border px-3 py-1 text-brand-text-muted">
-                  {h.dates}, {h.year}
-                </span>
-                {h.result ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sidebar-accent)]/40 bg-[var(--sidebar-accent)]/10 px-3 py-1 font-medium text-foreground">
-                    <Trophy size={13} className="text-[var(--sidebar-accent)]" />
-                    {h.result}
-                  </span>
-                ) : (
-                  h.format && (
-                    <span className="rounded-full border border-brand-border px-3 py-1 text-brand-text-muted">
-                      {h.format}
-                    </span>
-                  )
-                )}
-                {h.team && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-border px-3 py-1 text-brand-text-muted">
-                    <Users size={13} />
-                    Team {h.team}
-                  </span>
-                )}
-              </div>
-
-              {summary && (
-                <p className="mt-4 text-[15.5px] leading-relaxed text-foreground/90">
-                  {h.project.summary ?? summary}
-                </p>
-              )}
-
-              {cover && (
-                <button
-                  type="button"
-                  onClick={() => setLightbox({ photos: h.photos, index: 0 })}
-                  aria-label={`Enlarge photo: ${cover.caption}`}
-                  className={`group relative mt-5 block h-[200px] w-full cursor-zoom-in overflow-hidden rounded-xl border border-brand-border sm:h-[260px] ${focusRing}`}
-                >
-                  <Image
-                    src={cover.src}
-                    alt={cover.alt}
-                    width={cover.width}
-                    height={cover.height}
-                    sizes="(max-width: 640px) 90vw, 590px"
-                    className="h-full w-full object-cover object-[50%_40%] transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </button>
-              )}
-            </article>
-          );
-        })}
+      <div className="mt-10 space-y-8">
+        {hackathons.map((h) => (
+          <Entry
+            key={h.id}
+            hackathon={h}
+            onPhoto={(index) => open(h.photos, index)}
+          />
+        ))}
       </div>
-
-      {/* Full details window */}
-      <AnimatePresence>
-        {detail && (
-          <motion.div
-            ref={detailRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${detail.project.name} details`}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            onClick={closeDetail}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="relative max-h-[88dvh] w-full max-w-[620px] overflow-y-auto rounded-2xl border border-foreground/20 bg-brand-card p-6 sm:p-7"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                ref={detailCloseRef}
-                type="button"
-                onClick={closeDetail}
-                aria-label="Close details"
-                className={`absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-foreground/20 text-foreground transition-colors hover:bg-foreground/[0.08] ${focusRing}`}
-              >
-                <X size={18} />
-              </button>
-
-              <h3 className="pr-12 text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">
-                {detail.project.name}
-              </h3>
-              <p className="mt-1 pr-12 text-[15px] text-foreground/90">{detail.event}</p>
-              <p className="mt-1 text-[14px] text-brand-text-muted">
-                {metaLine(detail)}
-                {detail.result && ` · ${detail.result}`}
-              </p>
-
-              <div className="mt-6 space-y-5">
-                {detail.project.summary && !detail.project.problem && (
-                  <p className="text-[15px] leading-relaxed text-foreground/90">
-                    {detail.project.summary}
-                  </p>
-                )}
-                {detail.project.problem && (
-                  <section>
-                    <h4 className="text-[14px] font-medium text-foreground">The problem</h4>
-                    <p className="mt-1 text-[15px] leading-relaxed text-brand-text-muted">
-                      {detail.project.problem}
-                    </p>
-                  </section>
-                )}
-                {detail.project.solution && (
-                  <section>
-                    <h4 className="text-[14px] font-medium text-foreground">What we built</h4>
-                    <p className="mt-1 text-[15px] leading-relaxed text-brand-text-muted">
-                      {detail.project.solution}
-                    </p>
-                  </section>
-                )}
-                {detail.project.stack && (
-                  <section>
-                    <h4 className="text-[14px] font-medium text-foreground">Stack used</h4>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {detail.project.stack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-md border border-brand-border px-2.5 py-1 text-[12.5px] text-foreground/85"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-                {detail.team && !detail.project.stack && (
-                  <p className="text-[14px] text-brand-text-muted">Team {detail.team}</p>
-                )}
-              </div>
-
-              {detail.project.repo && (
-                <a
-                  href={detail.project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-5 inline-flex min-h-10 items-center gap-1 rounded text-[14px] font-medium text-foreground underline underline-offset-4 ${focusRing}`}
-                >
-                  View on GitHub
-                  <ArrowUpRight size={14} />
-                </a>
-              )}
-
-              {detail.photos.length > 0 && (
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  {detail.photos.map((photo, i) => (
-                    <button
-                      key={photo.src}
-                      type="button"
-                      onClick={() => setLightbox({ photos: detail.photos, index: i })}
-                      aria-label={`Enlarge photo: ${photo.caption}`}
-                      className={`group relative h-[150px] cursor-zoom-in overflow-hidden rounded-xl border border-brand-border ${
-                        detail.photos.length === 1 ? "col-span-2" : ""
-                      } ${focusRing}`}
-                    >
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        width={photo.width}
-                        height={photo.height}
-                        sizes="(max-width: 640px) 45vw, 280px"
-                        className="h-full w-full object-cover object-[50%_45%] transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Photo viewer */}
       <AnimatePresence>
         {activePhoto && lightbox && (
           <motion.div
-            ref={lightboxRef}
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.caption}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+            tabIndex={-1}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 px-4 pb-4 pt-[calc(env(safe-area-inset-top)+4.5rem)] outline-none backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            onClick={closeLightbox}
+            onClick={close}
+            onTouchStart={(e) => {
+              touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }}
+            onTouchEnd={onSwipeEnd}
           >
             <button
-              ref={lightboxCloseRef}
               type="button"
-              onClick={closeLightbox}
+              onClick={close}
               aria-label="Close photo"
-              className="absolute right-4 top-[max(1rem,env(safe-area-inset-top))] flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] ${viewerButton}`}
             >
               <X size={20} />
             </button>
-            {lightbox.photos.length > 1 &&
-              ([-1, 1] as const).map((dir) => (
-                <button
-                  key={dir}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    step(dir);
-                  }}
-                  aria-label={dir === 1 ? "Next photo" : "Previous photo"}
-                  className={`absolute top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                    dir === 1 ? "right-3" : "left-3"
-                  }`}
-                >
-                  {dir === 1 ? <ChevronRight size={22} /> : <ChevronLeft size={22} />}
-                </button>
-              ))}
-            <motion.div
-              key={activePhoto.src}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2 }}
-              className="flex max-h-full max-w-full flex-col items-center"
+            <div
+              className="flex min-h-0 max-w-full flex-col items-center"
               onClick={(e) => e.stopPropagation()}
             >
               <Image
@@ -392,10 +248,23 @@ export function HackathonList({ hackathons }: { hackathons: Hackathon[] }) {
                 width={activePhoto.width}
                 height={activePhoto.height}
                 sizes="100vw"
-                className="max-h-[75dvh] w-auto max-w-[92vw] rounded-lg object-contain"
+                className="max-h-[calc(100dvh-13rem)] w-auto max-w-[92vw] rounded-lg object-contain landscape:max-h-[calc(100dvh-10.5rem)]"
               />
-              <p className="mt-3 text-center text-[13.5px] text-white/80">{activePhoto.caption}</p>
-            </motion.div>
+              <p className="mt-3 text-center text-[0.84375rem] text-white/80">{activePhoto.caption}</p>
+              {lightbox.photos.length > 1 && (
+                <div className="mt-3 flex items-center gap-5">
+                  <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={viewerButton}>
+                    <ChevronLeft size={22} />
+                  </button>
+                  <p aria-live="polite" className="font-mono text-[0.8125rem] tabular-nums text-white/80">
+                    {lightbox.index + 1} / {lightbox.photos.length}
+                  </p>
+                  <button type="button" onClick={() => step(1)} aria-label="Next photo" className={viewerButton}>
+                    <ChevronRight size={22} />
+                  </button>
+                </div>
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

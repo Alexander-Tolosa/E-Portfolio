@@ -155,10 +155,8 @@ export function MobileHeader() {
               >
                 {groups.map((group) => (
                   <div key={group.title}>
-                    <p className="px-3 pb-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-text-muted">
-                      <span className="text-[var(--sidebar-accent)]">§</span> {group.title}
-                    </p>
-                    <ul className="ml-[17px]">
+                <div aria-hidden className="mx-3 mb-2 border-t border-brand-border" />
+                    <ul aria-label={group.title} className="ml-[17px]">
                       {group.items.map((item) => {
                         const active = isActive(item);
                         const row =
@@ -198,17 +196,6 @@ export function MobileHeader() {
                               >
                                 {node}
                                 <span className="shrink-0">{item.label}</span>
-                                <span
-                                  aria-hidden
-                                  className="mx-2 mt-2 h-px flex-1 border-b border-dotted border-brand-text-muted/25"
-                                />
-                                <span
-                                  className={`font-mono text-[12px] tabular-nums ${
-                                    active ? "text-[var(--sidebar-accent)]" : "text-brand-text-muted"
-                                  }`}
-                                >
-                                  {item.count}
-                                </span>
                               </Link>
                             )}
                           </li>

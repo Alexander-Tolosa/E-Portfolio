@@ -87,6 +87,10 @@ export interface Hackathon {
     highlights?: string[];
     features?: string[];
     repo?: string;
+    /** Demo video. */
+    demo?: string;
+    /** Deployed app. */
+    live?: string;
   };
   photos: { src: string; alt: string; caption: string; width: number; height: number }[];
 }
@@ -563,6 +567,38 @@ export const content: PortfolioContent = {
   ],
   hackathons: [
     {
+      id: "code99-2026",
+      event: "Code 99: CSS Hackathon 2027",
+      dates: "Dec 12",
+      year: "2026",
+      location: "Central Philippine University, Iloilo City",
+      team: "Lrak 5.2",
+      result: "6th of 24",
+      project: {
+        name: "Takda",
+        summary:
+          "Placed 6th among 24 participants. Lead Developer for team Lrak 5.2 at Central Philippine University, and helped build the app. Takda is a public response clock for civic reports in Iloilo City: residents file a problem with a map pin and a photo, and the clock stops only when the responsible office shows before and after proof. Smart Cities and Civic Tech track. Next.js, Supabase and PostGIS.",
+        repo: "https://github.com/Alexander-Tolosa/Takda",
+        live: "https://takda-iloilo.vercel.app/",
+      },
+      photos: [
+        {
+          src: "/assets/hackathons/code99-2026-pitch.webp",
+          alt: "Team Lrak 5.2 presenting Takda's map of civic reports on a large screen at Code 99",
+          caption: "Pitching Takda at Code 99",
+          width: 1600,
+          height: 900,
+        },
+        {
+          src: "/assets/hackathons/code99-2026-certificate.webp",
+          alt: "Lrak 5.2 certificate of recognition from Code99: CSS surrounded by the team's name badges",
+          caption: "Certificate and team badges",
+          width: 1600,
+          height: 1200,
+        },
+      ],
+    },
+    {
       id: "meta-global-ai-2026",
       event: "Meta Global AI Developer Hackathon",
       dates: "Oct 27 – Nov 5",
@@ -572,7 +608,7 @@ export const content: PortfolioContent = {
       project: {
         name: "Basa (Meta Model Integrations)",
         summary:
-          "A mobile web app that turns a photographed paper chart into a digital record. Two independent Meta models read it, and a person confirms every value they disagree on.",
+          "Frontend of a three-person team from Cascade Development Group, Startup track. I built the two-reader pipeline, the review screen, and the database and security. Two independent AI readers read every region of a photographed clinic chart, every disagreement is flagged, and a person settles each one against the original ink. On 12 synthetic charts it left 3 wrong values versus 4 for a single read, within run-to-run noise: the value is visible doubt, not higher accuracy.",
         problem:
           "Many clinics still keep charts on paper, and typing them in is slow. Plain OCR can misread a smudged 7.2 as 1.2 without any sign it is unsure. In a medical record, a confident wrong number is worse than a blank.",
         solution:
@@ -593,6 +629,7 @@ export const content: PortfolioContent = {
           "IndexedDB",
         ],
         repo: "https://github.com/Tways-study/Basa",
+        demo: "https://www.youtube.com/watch?v=GeHYyyXgYZU",
       },
       photos: [
         {
@@ -609,14 +646,14 @@ export const content: PortfolioContent = {
       event: "HackIloilo 2026",
       dates: "Oct 14–16",
       year: "2026",
-      location: "Iloilo City, Philippines",
+      location: "Regional iHub, ISAT U, Iloilo",
       team: "KasCoders",
       result: "Top 8 Finalist",
       note: "First hackathon",
       project: {
         name: "Gilayon",
         summary:
-          "A clinic system that keeps one patient record from check-in to prescription, even offline.",
+          "Top 8 of 42 teams across Iloilo Province. Frontend and UI/UX for team KasCoders at the 2026 Iloilo Province Startup Hackathon. In 72 hours we built a digital clinic records system that turns paper folders into structured records, with AI-assisted ingestion of handwritten records and offline-first support for rural clinics. Next.js and PostgreSQL.",
         problem:
           "HMO clinics lose time every day to misfiled paper folders, buried allergy histories, handwritten prescriptions, and manual end-of-day tallies.",
         solution:
