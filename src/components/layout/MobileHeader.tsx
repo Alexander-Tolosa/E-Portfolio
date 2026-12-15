@@ -168,7 +168,7 @@ export function MobileHeader() {
                               item.locked
                                 ? "border-dashed border-brand-text-muted/40 bg-brand-card"
                                 : active
-                                  ? "scale-125 border-white bg-white shadow-[0_0_10px_rgba(255,255,255,0.6)]"
+                                  ? "scale-125 border-zinc-900 bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.25)] dark:border-white dark:bg-white dark:shadow-[0_0_10px_rgba(255,255,255,0.6)]"
                                   : "border-brand-text-muted/50 bg-brand-card"
                             }`}
                           />
@@ -209,26 +209,26 @@ export function MobileHeader() {
               {/* Bottom: theme, sound, email */}
               <div className="flex flex-col gap-3 border-t border-brand-border px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                 <div className="flex items-center gap-2.5">
-                  <div className="relative inline-flex items-center rounded-full border border-brand-border bg-white/[0.04] p-1">
+                  <div className="relative inline-flex items-center rounded-full border border-black/10 bg-black/5 dark:border-brand-border dark:bg-white/[0.04] p-1">
                     {themeOptions.map(({ mode, label, Icon }) => (
                       <button
                         key={mode}
                         type="button"
                         onClick={(e) => setThemeMode(mode, e)}
                         aria-label={label}
-                        className="relative flex h-9 w-9 items-center justify-center rounded-full text-zinc-400 cursor-pointer touch-manipulation"
+                        className="relative flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 dark:text-zinc-400 cursor-pointer touch-manipulation"
                       >
                         {themeMode === mode && (
                           <motion.div
                             layoutId="mobileThemeCapsule"
-                            className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.18]"
+                            className="absolute inset-0 rounded-full border border-black/5 bg-white shadow-xs dark:border-white/10 dark:bg-white/[0.18] dark:shadow-none"
                             transition={{ type: "spring", stiffness: 320, damping: 26, mass: 0.7 }}
                           />
                         )}
                         <Icon
                           size={15}
                           strokeWidth={1.8}
-                          className={`relative z-10 ${themeMode === mode ? "text-white" : ""}`}
+                          className={`relative z-10 ${themeMode === mode ? "text-zinc-900 dark:text-white" : ""}`}
                         />
                       </button>
                     ))}
