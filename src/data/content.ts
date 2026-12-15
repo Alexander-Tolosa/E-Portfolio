@@ -227,7 +227,7 @@ export const content: PortfolioContent = {
       client: "Code 99: CSS Hackathon 2027, Central Philippine University (team Lrak 5.2)",
       techStack: ["Next.js", "Supabase", "PostGIS", "Leaflet", "OpenStreetMap"],
       challenges: "When residents report a civic problem, they cannot see how long it has waited or whether the responsible office dealt with it.",
-      solutions: "I was the Lead Developer on Takda for team Lrak 5.2, building the app together with my teammates.",
+      solutions: "I was the Lead Developer on Takda for team Lrak 5.2. I owned the database schema and row level security, the response clock and status rules, duplicate merging, spam limits, deployment and code review.",
       results: "Placed 6th among 24 participants at Code 99: CSS Hackathon 2027. The app is live and the code is public.",
       image: "/assets/images/takda_board.webp",
       images: ["/assets/images/takda_board.webp", "/assets/images/takda_landing.webp", "/assets/images/takda_report.webp", "/assets/images/takda_dashboard.webp"],
