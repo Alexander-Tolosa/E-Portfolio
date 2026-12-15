@@ -208,7 +208,7 @@ export function Sidebar() {
                           item.locked
                             ? "border-dashed border-brand-text-muted/40 bg-brand-card"
                             : active
-                              ? "scale-125 border-white bg-white shadow-[0_0_10px_rgba(255,255,255,0.6)]"
+                              ? "scale-125 border-zinc-900 bg-zinc-900 shadow-[0_0_10px_rgba(0,0,0,0.25)] dark:border-white dark:bg-white dark:shadow-[0_0_10px_rgba(255,255,255,0.6)]"
                               : "border-brand-text-muted/50 bg-brand-card group-hover:border-[var(--sidebar-accent)]"
                         }`}
                       />
