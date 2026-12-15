@@ -246,7 +246,7 @@ export const content: PortfolioContent = {
       client: "Meta Global AI Developer Hackathon (Meta & Cerebral Valley)",
       techStack: ["Muse Spark", "Muse Spark Open", "Meta AI", "SAM", "Baseten", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "GSAP", "Supabase", "Zod", "IndexedDB"],
       challenges: "Many clinics still keep charts on paper, and typing them in is slow. Plain OCR can misread a smudged 7.2 as 1.2 without any sign it is unsure. In a medical record, a confident wrong number is worse than a blank.",
-      solutions: "I was the front-end developer on Basa. I worked on the interface of the mobile web app that clinic staff use to photograph a paper chart and confirm the values the two readings disagree on.",
+      solutions: "I was the front-end developer on Basa. I built the capture screen where staff photograph a chart, the outbox that saves photos on the device and syncs them by itself, and the review screen that shows each chart region with its box overlay beside the readings.",
       results: "Two independent readers check every region of a chart, a person settles each disagreement, and every value traces back to its source region. The app produces a cited summary and a printed patient copy, and keeps working without a connection.",
       image: "/assets/hackathons/basa-app.webp",
       images: ["/assets/hackathons/basa-app.webp"],
