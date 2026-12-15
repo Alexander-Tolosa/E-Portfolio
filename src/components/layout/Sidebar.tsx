@@ -24,7 +24,6 @@ import { ContactModal } from "./ContactModal";
 export type NavItem = {
   label: string;
   href: string;
-  count?: string;
   locked?: boolean;
 };
 
@@ -34,22 +33,22 @@ export const groups: NavGroup[] = [
   {
     title: "Explore",
     items: [
-      { label: "Affiliations", href: "/affiliations", count: "03" },
-      { label: "Hackathons", href: "/hackathons", count: "02" },
-      { label: "Links", href: "/#contact", count: "05" },
+      { label: "Affiliations", href: "/affiliations" },
+      { label: "Hackathons", href: "/hackathons" },
+      { label: "Links", href: "/#contact" },
     ],
   },
   {
     title: "Work with me",
-    items: [{ label: "Services", href: "/#experience", count: "02" }],
+    items: [{ label: "Services", href: "/#experience" }],
   },
   {
     title: "Portfolio",
     items: [
       { label: "More about me", href: "#", locked: true },
-      { label: "Projects", href: "/#projects", count: "05" },
-      { label: "Stack", href: "/#stack", count: "35" },
-      { label: "Certifications", href: "/#certifications", count: "14" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Stack", href: "/#stack" },
+      { label: "Certifications", href: "/#certifications" },
     ],
   },
 ];
@@ -195,10 +194,8 @@ export function Sidebar() {
         >
           {groups.map((group) => (
             <div key={group.title}>
-              <p className="px-3 pb-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-brand-text-muted">
-                <span className="text-[var(--sidebar-accent)]">§</span> {group.title}
-              </p>
-              <ul className="relative ml-[17px]">
+                <div aria-hidden className="mx-3 mb-2 border-t border-brand-border" />
+              <ul aria-label={group.title} className="relative ml-[17px]">
                 {group.items.map((item) => {
                   const active = isActive(item);
 
@@ -224,21 +221,7 @@ export function Sidebar() {
                           </span>
                           <Lock size={12} strokeWidth={2} className="shrink-0 text-brand-text-muted/50" />
                         </>
-                      ) : (
-                        <>
-                          <span
-                            aria-hidden
-                            className="mx-2 mt-2 h-px flex-1 border-b border-dotted border-brand-text-muted/25"
-                          />
-                          <span
-                            className={`font-mono text-[11.5px] tabular-nums transition-colors ${
-                              active ? "text-[var(--sidebar-accent)]" : "text-brand-text-muted"
-                            }`}
-                          >
-                            {item.count}
-                          </span>
-                        </>
-                      )}
+                      ) : null}
                     </>
                   );
 
