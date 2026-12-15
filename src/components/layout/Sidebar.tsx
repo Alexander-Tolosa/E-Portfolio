@@ -143,7 +143,7 @@ export function Sidebar() {
     <>
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] flex-col border-r border-brand-border bg-brand-card lg:flex select-none">
         {/* Brand + live status */}
-        <div className="px-5 pt-4 pb-3">
+        <div className="px-5 pt-6 pb-3">
           <Link
             href="/"
             className="text-[15.5px] font-medium text-foreground hover:opacity-80 transition-opacity"
@@ -258,7 +258,7 @@ export function Sidebar() {
         </nav>
 
         {/* Bottom: theme + sound */}
-        <div className="border-t border-brand-border px-5 py-4 bg-brand-card/30 flex flex-col gap-3">
+        <div className="border-t border-brand-border px-5 pb-10 pt-4 bg-brand-card/30 flex flex-col gap-3">
           <div className="flex items-center gap-2.5">
             <div className="relative inline-flex items-center p-1 rounded-full bg-black/5 dark:bg-white/[0.04] border border-black/10 dark:border-brand-border shadow-inner">
               {themeOptions.map(({ mode, label, Icon }) => (
