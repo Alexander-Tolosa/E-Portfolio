@@ -627,7 +627,7 @@ export const content: PortfolioContent = {
       project: {
         name: "Basa (Meta Model Integrations)",
         summary:
-          "Frontend of a three-person team from Cascade Development Group, Startup track. I built the two-reader pipeline, the review screen, and the database and security. Two independent AI readers read every region of a photographed clinic chart, every disagreement is flagged, and a person settles each one against the original ink. On 12 synthetic charts it left 3 wrong values versus 4 for a single read, within run-to-run noise: the value is visible doubt, not higher accuracy.",
+          "Front-end developer on a three-person team from Cascade Development Group, Startup track. I built the capture, outbox and review screens. Two independent AI readers read every region of a photographed clinic chart, every disagreement is flagged, and a person settles each one against the original ink. On 12 synthetic charts it left 3 wrong values versus 4 for a single read, within run-to-run noise: the value is visible doubt, not higher accuracy.",
         problem:
           "Many clinics still keep charts on paper, and typing them in is slow. Plain OCR can misread a smudged 7.2 as 1.2 without any sign it is unsure. In a medical record, a confident wrong number is worse than a blank.",
         solution:
